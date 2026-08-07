@@ -75,7 +75,7 @@ export default function App() {
           >
             <Route path="/app" element={<DashboardPage />} />
             <Route path="/app/profile" element={<ProfilePage />} />
-            
+
             {/* مسار لوحة الكفالات الجديد */}
             <Route path="/app/sponsorships" element={<SponsorshipsDashboard />} />
 

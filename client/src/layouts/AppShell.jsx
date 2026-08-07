@@ -277,8 +277,8 @@ export default function AppShell({ children }) {
 
         <Stack direction="row" alignItems="center" spacing={1.5} sx={{ flexShrink: 0 }}>
           {/* زر تبديل اللغة */}
-          <button 
-            onClick={toggleLanguage} 
+          <button
+            onClick={toggleLanguage}
             className="px-3 py-1 text-sm font-medium bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-md transition"
           >
             {i18n.language === 'ar' ? 'English' : 'العربية'}

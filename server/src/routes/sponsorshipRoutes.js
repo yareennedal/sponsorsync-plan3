@@ -7,7 +7,7 @@ import {
   addInteraction,
   addFollowup,
 } from '../controllers/sponsorshipController.js';
-import { authenticate } from '../middleware/authenticate.js'; 
+import { authenticate } from '../middleware/authenticate.js';
 
 const router = Router();
 
