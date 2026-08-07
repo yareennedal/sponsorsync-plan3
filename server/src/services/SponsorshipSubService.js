@@ -1,4 +1,3 @@
-
 import SponsorshipInteraction from '../models/SponsorshipInteraction.js';
 import SponsorshipFollowup from '../models/SponsorshipFollowup.js';
 import SponsorshipAssignment from '../models/SponsorshipAssignment.js';
@@ -78,4 +77,3 @@ export class SponsorshipSubService {
 }
 
 export default SponsorshipSubService;
-

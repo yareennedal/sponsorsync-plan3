@@ -1,4 +1,3 @@
-
 import SponsorshipCase from '../models/SponsorshipCase.js';
 
 const STATUS_RANKS = {
@@ -62,7 +61,7 @@ export class SponsorshipCaseService {
 
   static async updateCase(id, updateData) {
     const sponsorshipCase = await this.getCaseById(id);
-    
+
     if (updateData.status) {
       updateData.statusRank = STATUS_RANKS[updateData.status] || sponsorshipCase.statusRank;
     }
