@@ -30,7 +30,7 @@ export function createApp() {
   app.use(cookieParser());
   app.use(requestId);
   app.use(morgan(env.nodeEnv === 'development' ? 'dev' : 'combined'));
-  
+
   // Higher limit in development to avoid 429s during rapid HMR refreshes.
   const globalMax = env.nodeEnv === 'development' ? 1000 : 300;
   app.use(

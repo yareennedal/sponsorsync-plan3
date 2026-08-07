@@ -11,12 +11,12 @@ i18n
   .init({
     resources: {
       ar: { translation: arTranslation },
-      en: { translation: enTranslation }
+      en: { translation: enTranslation },
     },
     fallbackLng: 'ar',
     interpolation: {
-      escapeValue: false
-    }
+      escapeValue: false,
+    },
   });
 
 export default i18n;
