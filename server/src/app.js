@@ -30,7 +30,7 @@ export function createApp() {
   app.use(cookieParser());
   app.use(requestId);
   app.use(morgan(env.nodeEnv === 'development' ? 'dev' : 'combined'));
-  // ponytail: single-process limiter; switch to Upstash if horizontally scaled.
+  
   // Higher limit in development to avoid 429s during rapid HMR refreshes.
   const globalMax = env.nodeEnv === 'development' ? 1000 : 300;
   app.use(
@@ -49,16 +49,15 @@ export function createApp() {
   app.use('/api/users', userRouter);
   app.use('/api/events', eventRouter);
   app.use('/api/companies', companyRouter);
-  
-  // ✅ تم إضافة مسار الكفالات هنا مع الحفاظ على النمط المتبع للمسارات
   app.use('/api/sponsorships', sponsorshipRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
 
+  // تم وضع الـ route هنا ليصبح قبل الـ return وقابلاً للوصول
+  app.get('/', (req, res) => {
+    res.json({ message: 'Welcome to SponsorSync API' });
+  });
+
   return app;
-  // مثال على المكان المناسب في server/src/app.js
-app.get('/', (req, res) => {
-  res.json({ message: 'Welcome to SponsorSync API' });
-});
 }

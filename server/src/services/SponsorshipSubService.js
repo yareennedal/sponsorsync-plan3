@@ -1,4 +1,4 @@
-import sequelize from '../db/index.js';
+
 import SponsorshipInteraction from '../models/SponsorshipInteraction.js';
 import SponsorshipFollowup from '../models/SponsorshipFollowup.js';
 import SponsorshipAssignment from '../models/SponsorshipAssignment.js';

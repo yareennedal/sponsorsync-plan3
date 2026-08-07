@@ -1,4 +1,4 @@
-import sequelize from '../db/index.js';
+
 import SponsorshipCase from '../models/SponsorshipCase.js';
 
 const STATUS_RANKS = {
