@@ -1,13 +1,14 @@
-import { DataTypes } from 'sequelize';
-import sequelize from '../db/index.js';
+import { Model, DataTypes } from 'sequelize';
+import { sequelize } from '../db/index.js';
 
-const SponsorshipCase = sequelize.define(
-  'SponsorshipCase',
+export class SponsorshipCase extends Model {}
+
+SponsorshipCase.init(
   {
     id: {
       type: DataTypes.UUID,
-      defaultValue: DataTypes.UUIDV4,
       primaryKey: true,
+      defaultValue: DataTypes.UUIDV4,
     },
     eventId: {
       type: DataTypes.UUID,
@@ -22,31 +23,14 @@ const SponsorshipCase = sequelize.define(
     status: {
       type: DataTypes.STRING,
       allowNull: false,
-      defaultValue: 'DRAFT',
-    },
-    statusRank: {
-      type: DataTypes.INTEGER,
-      allowNull: false,
-      defaultValue: 1,
-      field: 'status_rank',
-    },
-    title: {
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
-    notes: {
-      type: DataTypes.TEXT,
-    },
-    createdBy: {
-      type: DataTypes.UUID,
-      field: 'created_by',
+      defaultValue: 'PENDING',
     },
   },
   {
+    sequelize,
+    modelName: 'SponsorshipCase',
     tableName: 'sponsorship_cases',
-    timestamps: true,
     underscored: true,
-  },
+    timestamps: true,
+  }
 );
-
-export default SponsorshipCase;

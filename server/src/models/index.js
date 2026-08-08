@@ -5,6 +5,8 @@ import './EventMember.js';
 import './SponsorshipPackage.js';
 import './Company.js';
 import './CompanyContact.js';
+import './SponsorshipCase.js';
+
 import { User } from './User.js';
 import { AuditLog } from './AuditLog.js';
 import { Event } from './Event.js';
@@ -12,6 +14,7 @@ import { EventMember } from './EventMember.js';
 import { SponsorshipPackage } from './SponsorshipPackage.js';
 import { Company } from './Company.js';
 import { CompanyContact } from './CompanyContact.js';
+import { SponsorshipCase } from './SponsorshipCase.js';
 
 // Associations
 AuditLog.belongsTo(User, { foreignKey: 'actor_user_id', as: 'actor' });
@@ -51,4 +54,20 @@ CompanyContact.belongsTo(Company, { foreignKey: 'company_id', as: 'company' });
 User.hasMany(CompanyContact, { foreignKey: 'created_by', as: 'createdCompanyContacts' });
 CompanyContact.belongsTo(User, { foreignKey: 'created_by', as: 'creator' });
 
-export { User, AuditLog, Event, EventMember, SponsorshipPackage, Company, CompanyContact };
+// SponsorshipCase Associations
+Event.hasMany(SponsorshipCase, { foreignKey: 'event_id', as: 'sponsorshipCases' });
+SponsorshipCase.belongsTo(Event, { foreignKey: 'event_id', as: 'event' });
+
+Company.hasMany(SponsorshipCase, { foreignKey: 'company_id', as: 'sponsorshipCases' });
+SponsorshipCase.belongsTo(Company, { foreignKey: 'company_id', as: 'company' });
+
+export { 
+  User, 
+  AuditLog, 
+  Event, 
+  EventMember, 
+  SponsorshipPackage, 
+  Company, 
+  CompanyContact, 
+  SponsorshipCase 
+};
